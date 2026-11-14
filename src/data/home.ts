@@ -244,7 +244,7 @@ export const services = [
     domain: "jachiai.kr",
     href: "/ai",
     external: "https://jachiai.kr",
-    image: "/home/service-jachiai.jpg",
+    image: "/home/service-jachiai-v2.jpg",
     copy: "지방의회를 위한 AI 보좌관. 조례 검토부터 예결산 분석, 행정사무감사까지 의정 업무를 하나의 흐름으로 지원합니다.",
   },
   {
@@ -255,7 +255,7 @@ export const services = [
     domain: "edu.jachinews.kr",
     href: "https://edu.jachinews.kr",
     external: "https://edu.jachinews.kr",
-    image: "/home/service-edu.jpg",
+    image: "/home/service-edu-v2.jpg",
     copy: "웹툰으로 배우는 공무원 상시학습. 퀴즈와 실천과제를 마치면 수료증을 받아 인사랑 개인학습으로 등록합니다.",
   },
   {
@@ -266,7 +266,7 @@ export const services = [
     domain: "jachinews.kr",
     href: "https://www.jachinews.kr",
     external: "https://www.jachinews.kr",
-    image: "/home/service-news.jpg",
+    image: "/home/service-news-v2.jpg",
     copy: "정책 브리프, 혁신 조례 분석, 데이터 분석, 원장 칼럼을 발행하는 지방자치 전문 매체입니다.",
   },
 ];
