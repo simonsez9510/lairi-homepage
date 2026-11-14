@@ -35,11 +35,8 @@
 - 메타 정보(유형·연도·기관)는 가운뎃점으로 잇지 않고 항목별로 띄운다.
 - 하위 페이지마다 h1 하나.
 
-## 공용 기준과 다른 점 (공용 기준 개정 후보)
-- **제목 글꼴 Hahmlet**: 공용 기준은 Pretendard 단일. 홈은 11-13부터 Hahmlet 제목.
-- **머리말(eyebrow) 없음**: 공용 기준의 "Eyebrow 600·CAPS·자간 0.2em, 구분자 가운뎃점"을 홈에서는 쓰지 않는다(hallmark Floor).
-- **CTA 초록 700**: 공용 기준 primary CTA는 green-600. 흰 글자 대비(3.3:1)가 모자라 700을 쓴다.
-- **서비스 메뉴 외부 링크 ↗**: 원장 결정(11-14)으로 유지.
+## 공용 기준 개정 반영 (2026-11-14)
+홈에서 정한 4가지(제목 Hahmlet, 머리말 없음, CTA green-700, 메뉴 외부 링크 ↗)를 `lairi-design-system`에 반영했다(805a0c6). 지금은 홈과 공용 기준 사이에 다른 점이 없다.
 
 ## Motion
 - Character: still. hover·active 색과 1px 눌림만, 140ms. reduced motion에서 즉시.
