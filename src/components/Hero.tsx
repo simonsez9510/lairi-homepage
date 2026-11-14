@@ -21,7 +21,7 @@ export function Hero() {
           지방의회와 지자체를 위한 정책연구, AI 의정지원, 데이터 기반 뉴스 인사이트를 하나의 흐름으로 연결합니다.
         </p>
         <div className="mt-8 flex flex-wrap gap-3 max-[640px]:flex-col">
-          <Link className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-civic-green px-6 font-semibold text-white transition-colors hover:bg-[#15803d]" href="/ai">
+          <Link className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-civic-green px-6 font-semibold text-white transition-colors hover:bg-civic-green" href="/ai">
             AI 의정시스템 보기
             <Icon name="solar:arrow-right-linear" size={16} />
           </Link>

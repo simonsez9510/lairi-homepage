@@ -9,26 +9,32 @@ import {
 } from "@/data/home";
 import s from "./home.module.css";
 
-const stackOrder = [
-  { key: "jachiai", slot: s.shotBackLeft },
-  { key: "edu", slot: s.shotBackRight },
-  { key: "news", slot: s.shotFront },
-];
-
 function isExternal(href: string) {
   return href.startsWith("http");
 }
 
+function Meta({ type, meta }: { type: string; meta: string }) {
+  return (
+    <div className={s.meta}>
+      <span className={s.type}>{type}</span>
+      {meta.split(" · ").map((part) => (
+        <span key={part}>{part}</span>
+      ))}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const yearsDesc = [...researchTimeline].reverse();
+  const [mainShot, ...sideShots] = ["jachiai", "edu", "news"].map((key) => services.find((item) => item.key === key)!);
 
   return (
     <div className={s.page}>
       <section className={s.showcase} aria-labelledby="hero-title">
-        <div className={`${s.wrap} ${s.showcaseGrid}`}>
-          <div>
+        <div className={`wrap ${s.showcaseGrid}`}>
+          <div className={s.heroText}>
             <h1 id="hero-title" className={s.heroTitle}>
-              <span>지방자치혁신연구원을</span>
+              지방자치혁신연구원을
               <br />
               소개합니다
             </h1>
@@ -37,46 +43,47 @@ export default function HomePage() {
               공무원 교육을 한 연구원이 함께 합니다.
             </p>
             <div className={s.heroActions}>
-              <a className={s.btn} href="#research">
+              <a className="btn" href="#research">
                 대표 연구 보기
               </a>
-              <a className={s.textlink} href="#services">
+              <a className="textlink" href="#services">
                 대표 서비스 3개
               </a>
             </div>
           </div>
-          <div className={s.stack} aria-label="연구원이 운영하는 서비스 화면">
-            {stackOrder.map(({ key, slot }) => {
-              const svc = services.find((item) => item.key === key)!;
-              return (
-                <a key={svc.key} className={`${s.shot} ${slot}`} href={svc.external} target="_blank" rel="noopener noreferrer">
-                  <span className={s.shotBar}>
-                    <i />
-                    <i />
-                    <i />
-                    <span>{svc.domain}</span>
-                  </span>
+          <div className={s.shots} aria-label="연구원이 운영하는 서비스 화면">
+            {[mainShot, ...sideShots].map((svc, index) => (
+              <a
+                key={svc.key}
+                className={`${s.shot} ${index === 0 ? s.shotMain : ""}`}
+                href={svc.external}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className={s.shotFrame}>
                   <img src={svc.image} alt={`${svc.name} 화면`} loading="eager" />
-                </a>
-              );
-            })}
+                </span>
+                <span className={s.shotCaption}>
+                  <b>{svc.name}</b>
+                  <span>{svc.domain}</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className={s.research} id="research" aria-labelledby="research-title">
-        <div className={s.wrap}>
+      <section className={s.section} id="research" aria-labelledby="research-title">
+        <div className="wrap">
           <div className={s.sectionHead}>
             <h2 id="research-title">대표 연구</h2>
-            <Link className={s.textlink} href="/track">
+            <Link className="textlink" href="/track">
               연구 전체 보기
             </Link>
           </div>
           <div className={s.researchGrid}>
             <div className={s.lead}>
-              <div className={s.meta}>
-                <span className={s.type}>{featuredResearch.type}</span> · {featuredResearch.meta}
-              </div>
+              <Meta type={featuredResearch.type} meta={featuredResearch.meta} />
               <h3 className={s.leadTitle}>{featuredResearch.title}</h3>
               <p className={s.summary}>{featuredResearch.summary}</p>
               <ul className={s.findings}>
@@ -87,19 +94,19 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link className={s.textlink} href={featuredResearch.href}>
+              <Link className="textlink" href={featuredResearch.href}>
                 연구 내용 보기
               </Link>
             </div>
-            <aside className={s.side} aria-label="최근 연구와 교육">
-              <div className={s.kicker}>최근 연구와 교육</div>
+            <aside className={s.side} aria-labelledby="recent-title">
+              <h3 id="recent-title" className={s.sideTitle}>
+                최근 연구와 교육
+              </h3>
               {recentItems.map((item) => {
                 const body = (
                   <>
-                    <div className={s.meta}>
-                      <span className={s.type}>{item.type}</span> · {item.meta}
-                    </div>
-                    <h3>{item.title}</h3>
+                    <Meta type={item.type} meta={item.meta} />
+                    <h4>{item.title}</h4>
                     <p>{item.copy}</p>
                   </>
                 );
@@ -121,10 +128,10 @@ export default function HomePage() {
       </section>
 
       <section className={s.section} aria-labelledby="fields-title">
-        <div className={s.wrap}>
+        <div className="wrap">
           <div className={s.sectionHead}>
             <h2 id="fields-title">연구 분야</h2>
-            <Link className={s.textlink} href="/research">
+            <Link className="textlink" href="/research">
               분야별 연구 보기
             </Link>
           </div>
@@ -148,18 +155,16 @@ export default function HomePage() {
       </section>
 
       <section className={s.section} id="services" aria-labelledby="services-title">
-        <div className={s.wrap}>
+        <div className="wrap">
           <div className={s.sectionHead}>
             <h2 id="services-title">대표 서비스</h2>
-            <span className={s.meta}>연구원이 직접 만들고 운영합니다</span>
+            <p className={s.headNote}>연구원이 직접 만들고 운영합니다</p>
           </div>
           <div className={s.svcList}>
             {services.map((svc) => {
               const body = (
                 <>
-                  <div className={s.meta}>
-                    <span className={s.type}>{svc.type}</span> · {svc.domain}
-                  </div>
+                  <Meta type={svc.type} meta={svc.domain} />
                   <h3>{svc.name}</h3>
                   <p>{svc.copy}</p>
                 </>
@@ -178,36 +183,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={s.brand} aria-label="연구원 슬로건">
-        <div className={`${s.wrap} ${s.brandGrid}`}>
-          <h2>
-            <span>지역의 답은</span>
-            <br />
-            지역 안에 있다
-          </h2>
+      <section className={s.brand} aria-labelledby="slogan-title">
+        <div className={`wrap ${s.brandGrid}`}>
+          <h2 id="slogan-title">지역의 답은 지역 안에 있다</h2>
           <p>지방의회와 지자체를 위한 정책연구, AI 의정지원, 데이터 기반 뉴스를 하나의 흐름으로 연결합니다.</p>
         </div>
       </section>
 
-      <section className={s.director} aria-label="원장 소개">
-        <div className={`${s.wrap} ${s.directorGrid}`}>
-          <img src={director.photo} alt={`${director.name} 원장`} width={96} height={96} />
+      <section className={s.director} aria-labelledby="director-name">
+        <div className={`wrap ${s.directorGrid}`}>
+          <img src={director.photo} alt={`${director.name} 원장`} width={112} height={112} />
           <div>
-            <div className={s.kicker}>원장</div>
-            <h3>{director.name}</h3>
+            <h2 id="director-name">{director.name}</h2>
+            <p className={s.role}>원장</p>
             <p>{director.bio}</p>
           </div>
-          <a className={s.textlink} href={director.site} target="_blank" rel="noopener noreferrer">
+          <a className="textlink" href={director.site} target="_blank" rel="noopener noreferrer">
             원성묵 개인 사이트
           </a>
         </div>
       </section>
 
       <section className={s.section} aria-labelledby="track-title">
-        <div className={s.wrap}>
+        <div className="wrap">
           <div className={s.sectionHead}>
             <h2 id="track-title">연구 실적</h2>
-            <Link className={s.textlink} href="/track">
+            <Link className="textlink" href="/track">
               전체 보기
             </Link>
           </div>

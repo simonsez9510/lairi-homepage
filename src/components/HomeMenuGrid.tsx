@@ -11,7 +11,7 @@ export function HomeMenuGrid() {
           연구원의 활동을 여섯 갈래로 정리했습니다
         </h2>
         <p className="mt-3 text-[15px] leading-[1.6] text-civic-muted">
-          정책연구부터 AI 의정시스템, 연구 실적과 분야, 지방자치혁신뉴스, 연구진까지 — 지방의회와 지자체에 필요한 협력 지점을 담았습니다.
+          정책연구부터 AI 의정시스템, 연구 실적과 분야, 지방자치혁신뉴스, 연구진까지, 지방의회와 지자체에 필요한 협력 지점을 담았습니다.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

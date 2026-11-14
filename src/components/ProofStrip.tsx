@@ -1,26 +1,23 @@
 import { proofItems } from "@/data/home";
-import { cn } from "@/lib/cn";
+import p from "./page.module.css";
 
 export function ProofStrip() {
   return (
-    <section className="section-container mb-10 grid grid-cols-[1.1fr_repeat(3,1fr)] border-y border-civic-line max-[980px]:grid-cols-2 max-[640px]:grid-cols-1" aria-label="핵심 신뢰 지표">
-      {proofItems.map((item, index) => (
-        <div
-          key={item.label}
-          className={cn(
-            "flex min-h-[84px] flex-col justify-center border-civic-line px-5 py-4",
-            index !== proofItems.length - 1 && "border-r",
-            index % 2 === 1 && "max-[980px]:border-r-0",
-            index < 2 && "max-[980px]:border-b",
-            "max-[640px]:border-r-0",
-            index !== proofItems.length - 1 && "max-[640px]:border-b",
-          )}
-        >
-          <small className="text-[13px] font-medium text-civic-muted">{item.label}</small>
-          <strong className="mt-1 text-[19px] font-semibold leading-[1.25] text-civic-navy">{item.title}</strong>
-          <p className="mt-1 text-[13px] leading-[1.35] text-civic-muted">{item.copy}</p>
-        </div>
-      ))}
+    <section className="wrap" aria-labelledby="proof-title">
+      <h2 id="proof-title" className="sr-only">
+        연구원의 위치
+      </h2>
+      <dl className={`${p.cols} ${p.cols4}`} style={{ marginBlockStart: "var(--space-12)" }}>
+        {proofItems.map((item) => (
+          <div key={item.label} className={p.cell}>
+            <dt className={p.label}>{item.label}</dt>
+            <dd style={{ margin: 0 }}>
+              <strong style={{ display: "block", fontWeight: 600 }}>{item.title}</strong>
+              <span className={p.label}>{item.copy}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

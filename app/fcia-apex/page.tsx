@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function FciaApexPage() {
   return (
-    <main style={{ minHeight: "100dvh", background: "#0f172a" }}>
+    <main style={{ minHeight: "100dvh", background: "var(--color-night)" }}>
       <iframe
         title="FCIA APEX"
         src="/fcia-apex/index.html"
