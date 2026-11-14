@@ -26,7 +26,7 @@ function Meta({ type, meta }: { type: string; meta: string }) {
 
 export default function HomePage() {
   const yearsDesc = [...researchTimeline].reverse();
-  const [mainShot, ...sideShots] = ["jachiai", "edu", "news"].map((key) => services.find((item) => item.key === key)!);
+  const [mainShot, ...sideShots] = ["news", "edu", "jachiai"].map((key) => services.find((item) => item.key === key)!);
 
   return (
     <div className={s.page}>
