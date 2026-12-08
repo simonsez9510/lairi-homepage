@@ -2,7 +2,8 @@ import c from "./charts.module.css";
 
 export const MEMBER = "#15803d";
 export const VIRTUAL = "#1d4ed8";
-const SCALE = 0.78;
+const SCALE = 0.68;
+const pctWidth = (share: number) => `${Math.min(100, Math.max(1, share)) * SCALE}%`;
 
 type Bar = { label: string; value: number; display: string; muted?: boolean };
 
@@ -14,7 +15,7 @@ export function Bars({ rows, max, color, caption }: { rows: Bar[]; max: number; 
           <li key={r.label} className={c.barRow} title={`${r.label}: ${r.display}`}>
             <span className={c.barLabel}>{r.label}</span>
             <span className={c.barTrack}>
-              <span className={c.bar} style={{ width: `${Math.max(1, (r.value / max) * 100 * SCALE)}%`, background: r.muted ? "#cbd5e1" : color }} />
+              <span className={c.bar} style={{ width: pctWidth((r.value / max) * 100), background: r.muted ? "#cbd5e1" : color }} />
               <span className={c.barValue}>{r.display}</span>
             </span>
           </li>
@@ -85,11 +86,11 @@ export function Slope({ rows, caption }: { rows: SlopeRow[]; caption: string }) 
         {rows.map((r, i) => {
           const y1 = y(i + 1);
           const y2 = y(r.virtual);
-          const strong = Math.abs(i + 1 - r.virtual) >= 4;
+          const strong = Math.abs(r.member - r.virtual) >= 4;
           return (
             <g key={r.area}>
               <title>{`${r.area}: 회원 ${r.memberLabel}위, 가상 국민 ${r.virtual}위`}</title>
-              <line x1={leftX + 8} y1={y1} x2={rightX - 8} y2={y2} stroke={strong ? "#0f172a" : "#cbd5e1"} strokeWidth={2} />
+              <line x1={leftX + 8} y1={y1} x2={rightX - 8} y2={y2} stroke={strong ? "#0f172a" : "#cbd5e1"} strokeWidth={strong ? 3 : 2} />
               <circle cx={leftX + 8} cy={y1} r={6} fill={MEMBER} stroke="#f8fafc" strokeWidth={2} />
               <circle cx={rightX - 8} cy={y2} r={6} fill={VIRTUAL} stroke="#f8fafc" strokeWidth={2} />
               <text x={leftX - 6} y={y1} className={c.label} textAnchor="end" dominantBaseline="middle">
@@ -133,7 +134,7 @@ export function Verdicts({ rows, caption }: { rows: VerdictRow[]; caption: strin
             <span className={c.barTrack}>
               <span className={c.threshold} style={{ left: `${60 * SCALE}%` }} />
               <span className={c.threshold} style={{ left: `${70 * SCALE}%` }} />
-              <span className={c.bar} style={{ width: `${r.share * SCALE}%`, background: MEMBER, opacity: r.verdict === "수렴" ? 1 : 0.45 }} />
+              <span className={c.bar} style={{ width: pctWidth(r.share), background: MEMBER, opacity: r.verdict === "수렴" ? 1 : 0.45 }} />
               <span className={c.barValue}>{`${r.display} · ${r.verdict}`}</span>
             </span>
           </li>

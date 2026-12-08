@@ -178,7 +178,7 @@ export default function Research2045Page() {
                 <span className={s.findingNo}>{i + 1}</span>
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
-                <a className="textlink" href={f.href}>
+                <a className="textlink" href={f.href} aria-label={`자세히: ${f.title}`}>
                   자세히
                 </a>
               </div>
