@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { research2045 as d } from "@/data/research2045";
+import { ReportTabs } from "@/components/research2045/ReportTabs";
 import { Bars, DotStrip, MEMBER, Slope, Stat, VIRTUAL, Verdicts } from "@/components/research2045/Charts";
 import s from "./report.module.css";
 
@@ -140,6 +141,7 @@ export default function Research2045Page() {
   return (
     <article className={`wrap ${s.page}`}>
       <header className={s.hero}>
+        <div className={s.heroText}>
         <p className={s.eyebrow}>연구 결과 · 2026. 12.</p>
         <h1>{TITLE}</h1>
         <p className={s.lead}>회원 88명과 AI 가상 국민 1,000명에게 물은 2045년 대한민국의 과제</p>
@@ -164,12 +166,18 @@ export default function Research2045Page() {
           <a className="textlink" href="#cite">
             인용하기
           </a>
-          <a className="textlink" href="#people">
-            연구 과정 영상
-          </a>
         </div>
+        </div>
+        <figure className={s.video}>
+          <video controls preload="none" poster="/research/2045/process-poster.jpg" width={1280} height={720}>
+            <source src="/research/2045/process.mp4" type="video/mp4" />
+          </video>
+          <figcaption>연구 과정 설명 영상(3분 20초, 음악과 자막, 내레이션 없음)</figcaption>
+        </figure>
       </header>
 
+      <ReportTabs tabs={[
+      { id: "findings", label: "핵심 발견", icon: "solar:lightbulb-bolt-linear", panel: (
       <Section id="findings" kicker="핵심 발견" title="여섯 가지로 본 연구 결과">
         <ol className={s.findings}>
           {findings.map((f, i) => (
@@ -187,7 +195,9 @@ export default function Research2045Page() {
           ))}
         </ol>
       </Section>
+      ) },
 
+      { id: "design", label: "연구 설계", icon: "solar:clipboard-list-linear", panel: (
       <Section id="design" kicker="연구 설계" title="같은 27개 과제를 두 집단에 따로 물었다">
         <div className={s.prose}>
           <p>
@@ -199,7 +209,9 @@ export default function Research2045Page() {
         </div>
         <Table table={t.overview} />
       </Section>
+      ) },
 
+      { id: "areas", label: "영역 순위", icon: "solar:sort-vertical-linear", panel: (
       <Section id="areas" kicker="영역 순위" title="회원과 가상 국민의 영역 순위는 거의 반대였다">
         <div className={s.split}>
           <Slope rows={slopeRows} caption="왼쪽 회원 패널 2라운드(53명), 오른쪽 AI 가상 국민(1,000명). 순위가 4계단 이상 차이 나는 영역은 진한 선. *는 공동 5위" />
@@ -213,7 +225,9 @@ export default function Research2045Page() {
           </div>
         </div>
       </Section>
+      ) },
 
+      { id: "verdicts", label: "수렴 판정", icon: "solar:checklist-minimalistic-linear", panel: (
       <Section id="verdicts" kicker="수렴 판정" title="판정한 12개 과제는 모두 수렴하거나 부분 수렴했다">
         <aside className={s.callout}>
           <strong>'수렴'의 뜻</strong>
@@ -231,7 +245,9 @@ export default function Research2045Page() {
           <Table table={t.taskVerdicts} />
         </details>
       </Section>
+      ) },
 
+      { id: "conditions", label: "법·제도화 조건", icon: "solar:scale-linear", panel: (
       <Section id="conditions" kicker="법·제도화 조건" title="부족한 것은 임기를 넘는 협력과 사회적 합의">
         <div className={s.split}>
           <Bars rows={conditionBars} max={80} color={MEMBER} caption="회원 패널 2라운드, 주영역 과제 3개씩 답한 159건" />
@@ -244,7 +260,9 @@ export default function Research2045Page() {
           </div>
         </div>
       </Section>
+      ) },
 
+      { id: "review", label: "2027년 시민공론화", icon: "solar:users-group-rounded-linear", panel: (
       <Section id="review" kicker="2027년 시민공론화" title="공론화에서 검토할 과제 8개">
         <p className={s.prose}>
           판단이 엇갈린 과제는 어느 쪽이 옳은지 가리지 않고, 실제 시민에게 우선순위와 이유를 다시 물어볼 과제로 묶었다. 순위 차이가 곧 의견 대립을 뜻하지는 않는다. 예를 들어 청년세대 연금·복지 신뢰는 가상 국민 1위였고, 이 과제를 평가한 회원 4명도 모두 중요하다고 답했다.
@@ -264,7 +282,9 @@ export default function Research2045Page() {
           </div>
         ))}
       </Section>
+      ) },
 
+      { id: "virtual", label: "AI 가상 국민", icon: "solar:cpu-linear", panel: (
       <Section id="virtual" kicker="AI 가상 국민" title="가상 국민은 얼마나 믿을 수 있나">
         <div className={s.prose}>
           <p>
@@ -281,7 +301,9 @@ export default function Research2045Page() {
           ))}
         </ul>
       </Section>
+      ) },
 
+      { id: "limits", label: "연구의 한계", icon: "solar:danger-triangle-linear", panel: (
       <Section id="limits" kicker="연구의 한계" title="이 결과를 읽을 때 알아야 할 것">
         <div className={s.prose}>
           {d.limits.map((b, i) =>
@@ -299,7 +321,9 @@ export default function Research2045Page() {
           )}
         </div>
       </Section>
+      ) },
 
+      { id: "cite", label: "내려받기와 인용", icon: "solar:download-minimalistic-linear", panel: (
       <Section id="cite" kicker="내려받기와 인용" title="보고서와 집계 자료">
         <div className={s.split}>
           <ul className={s.downloads}>
@@ -341,15 +365,11 @@ export default function Research2045Page() {
           </div>
         </div>
       </Section>
+      ) },
 
-      <Section id="people" kicker="연구진" title="연구 과정과 연구 수행 기관">
-        <div className={s.split}>
-          <figure className={s.video}>
-            <video controls preload="none" poster="/research/2045/process-poster.jpg" width={1280} height={720}>
-              <source src="/research/2045/process.mp4" type="video/mp4" />
-            </video>
-            <figcaption>연구 과정 설명 영상(3분 20초, 음악과 자막, 내레이션 없음)</figcaption>
-          </figure>
+      { id: "people", label: "연구진", icon: "solar:user-id-linear", panel: (
+      <Section id="people" kicker="연구진" title="연구 수행 기관과 문의">
+        <div className={s.narrow}>
           <dl className={s.people}>
             <div>
               <dt>연구 수행</dt>
@@ -381,6 +401,8 @@ export default function Research2045Page() {
           </dl>
         </div>
       </Section>
+      ) },
+      ]} />
     </article>
   );
 }

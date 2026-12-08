@@ -4,8 +4,19 @@
 
 .hero {
   display: grid;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-12);
+  align-items: center;
   padding-block-end: var(--space-12);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.narrow {
+  max-width: 40rem;
 }
 
 .eyebrow {
@@ -358,6 +369,7 @@
 }
 
 @media (max-width: 960px) {
+  .hero,
   .finding,
   .split {
     grid-template-columns: minmax(0, 1fr);
