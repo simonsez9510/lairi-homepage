@@ -13,7 +13,13 @@ export function ResearchTimeline() {
             <ul className={p.list}>
               {yearGroup.projects.map((project) => (
                 <li key={project.title}>
-                  {project.title}
+                  {"href" in project ? (
+                    <a className="textlink" href={project.href}>
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                   <small>{project.meta}</small>
                 </li>
               ))}
