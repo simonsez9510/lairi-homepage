@@ -45,9 +45,21 @@
   color: var(--color-accent);
 }
 
-@media (max-width: 960px) {
+.off {
+  display: none;
+}
+
+.panel :focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media print {
   .menu {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: none;
+  }
+
+  .off {
+    display: block;
   }
 }
 
