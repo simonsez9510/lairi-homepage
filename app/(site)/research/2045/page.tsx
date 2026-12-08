@@ -173,7 +173,7 @@ export default function Research2045Page() {
             <source src="/research/2045/presentation.mp4" type="video/mp4" />
             <track kind="captions" src="/research/2045/presentation.ko.vtt" srcLang="ko" label="한국어" default />
           </video>
-          <figcaption>연구 결과 발표 영상(6분 28초, 내레이션과 자막)</figcaption>
+          <figcaption>연구 결과 발표 영상(6분 18초, 내레이션과 자막)</figcaption>
         </figure>
       </header>
 
