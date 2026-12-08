@@ -1,0 +1,144 @@
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: 0;
+}
+
+.scroll {
+  max-width: 560px;
+}
+
+.svgWide {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body);
+}
+
+.narrow {
+  max-width: 820px;
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(9rem, 2fr) minmax(0, 3fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 28px;
+}
+
+.barLabel {
+  color: var(--color-ink-2);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  text-align: end;
+}
+
+.barTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+}
+
+.bar {
+  flex: none;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.barValue {
+  flex: none;
+  color: var(--color-ink);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.threshold {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  border-inline-start: 1px dashed #94a3b8;
+}
+
+.tickLabel {
+  position: absolute;
+  padding-inline: 4px;
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 640px) {
+  .barRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .barLabel {
+    text-align: start;
+  }
+}
+
+.svgStrip {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.label {
+  fill: var(--color-ink-2);
+  font-size: 14px;
+}
+
+.value {
+  fill: var(--color-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tick {
+  fill: var(--color-muted);
+  font-size: 12px;
+}
+
+.head {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.caption {
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.statValue {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statUnit {
+  margin-inline-start: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-lead);
+}
