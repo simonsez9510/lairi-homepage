@@ -169,10 +169,11 @@ export default function Research2045Page() {
         </div>
         </div>
         <figure className={s.video}>
-          <video controls preload="none" poster="/research/2045/process-poster.jpg" width={1280} height={720}>
-            <source src="/research/2045/process.mp4" type="video/mp4" />
+          <video controls preload="none" poster="/research/2045/presentation-poster.jpg" width={1280} height={720}>
+            <source src="/research/2045/presentation.mp4" type="video/mp4" />
+            <track kind="captions" src="/research/2045/presentation.ko.vtt" srcLang="ko" label="한국어" default />
           </video>
-          <figcaption>연구 과정 설명 영상(3분 20초, 음악과 자막, 내레이션 없음)</figcaption>
+          <figcaption>연구 결과 발표 영상(6분 28초, 내레이션과 자막)</figcaption>
         </figure>
       </header>
 
