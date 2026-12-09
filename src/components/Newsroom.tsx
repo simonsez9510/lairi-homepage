@@ -23,6 +23,10 @@ export function Newsroom() {
         <a className="textlink" href={links.news} target="_blank" rel="noopener noreferrer">
           jachinews.kr 바로가기<span className="sr-only"> (새 창)</span>
         </a>
+        <span aria-hidden="true">{" · "}</span>
+        <a className="textlink" href="/archive">
+          지난 기사 아카이브
+        </a>
       </p>
     </section>
   );

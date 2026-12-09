@@ -116,6 +116,8 @@ export default function HomePage() {
                       <a href={item.href} target="_blank" rel="noopener noreferrer">
                         {body}
                       </a>
+                    ) : item.href === "/archive" ? (
+                      <a href={item.href}>{body}</a>
                     ) : (
                       <Link href={item.href}>{body}</Link>
                     )}
