@@ -9,9 +9,28 @@ const TITLE = "광복100년(2045) 대한민국 비전과 과제 선정을 위한
 const PDF = "https://www.korea2045.org/docs/report/gwangbok100-2026-report.pdf";
 const ARCHIVE = "https://www.korea2045.org/archive#report";
 
+const META_TITLE = "광복100년(2045) 대한민국 비전과 과제 선정을 위한 예비 연구";
+const META_DESC = "회원 88명과 AI 가상 국민 1,000명에게 물은 2045년 대한민국의 과제. 광복100년국민동행 발행, 지방자치혁신연구원 연구 수행.";
+const OG_IMAGE = { url: "/research/2045/og-cover.png", width: 1200, height: 630, alt: "예비 연구 결과 보고서 표지" };
+
 export const metadata: Metadata = {
   title: "2045 예비 연구 결과 - 지방자치혁신연구원",
-  description: "회원 88명과 AI 가상 국민 1,000명에게 물은 2045년 대한민국의 과제. 광복100년국민동행 발행, 지방자치혁신연구원 연구 수행.",
+  description: META_DESC,
+  openGraph: {
+    title: META_TITLE,
+    description: META_DESC,
+    url: "/research/2045",
+    siteName: "지방자치혁신연구원",
+    type: "article",
+    locale: "ko_KR",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: META_TITLE,
+    description: META_DESC,
+    images: [OG_IMAGE.url],
+  },
 };
 
 const t = d.tables;
