@@ -22,7 +22,7 @@ export function Footer() {
           <p className={s.copy}>© 2026 지방자치혁신연구원</p>
         </div>
         <nav className={s.services} aria-labelledby="footer-services-title">
-          <h2 id="footer-services-title">연구원 서비스</h2>
+          <h2 id="footer-services-title">관련 사이트</h2>
           <ul>
             {SERVICE_LINKS.map((link) => (
               <li key={link.href}>
