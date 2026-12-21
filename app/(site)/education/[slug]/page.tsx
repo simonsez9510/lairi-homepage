@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SectionHeader } from "@/components/SectionHeader";
 import { courses, findCourse } from "@/data/education";
 import p from "@/components/page.module.css";
 import s from "../education.module.css";
@@ -31,7 +32,7 @@ export default async function CoursePage(props: Props) {
   const course = await getCourse(props);
   return (
     <article className="wrap page-stack">
-      <div className={p.head}><h1>{course.title}</h1></div>
+      <SectionHeader title={course.title} copy={course.lead} />
       <div className={p.ruled}>
         <section className={s.detail}><h2>대상</h2><p>{course.audience}</p></section>
         <section className={s.detail}><h2>결과물</h2><p>{course.outcome}</p></section>

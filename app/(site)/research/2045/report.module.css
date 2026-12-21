@@ -1,5 +1,5 @@
 .page {
-  padding-block: var(--space-16) var(--section-gap);
+  padding-block: var(--space-3) var(--section-gap);
 }
 
 .hero {
@@ -7,7 +7,17 @@
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: var(--space-12);
   align-items: center;
-  padding-block-end: var(--space-12);
+  margin-block-end: var(--space-10);
+  padding: clamp(28px, 4.6vw, 64px);
+  border-radius: 36px;
+  background: var(--color-sky-soft);
+}
+
+.hero .eyebrow,
+.hero .lead,
+.hero dt,
+.hero figcaption {
+  color: var(--color-ink-2);
 }
 
 .heroText {
@@ -383,6 +393,10 @@
 
 @media (max-width: 640px) {
   .page {
-    padding-block-start: var(--space-10);
+    padding-block-start: var(--space-3);
+  }
+
+  .hero {
+    border-radius: 28px;
   }
 }

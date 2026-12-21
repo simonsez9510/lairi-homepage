@@ -8,6 +8,7 @@ export type Course = {
   slug: string;
   group: (typeof audiences)[number]["id"];
   title: string;
+  lead: string;
   audience: string;
   outcome: string;
   format: string;
@@ -21,6 +22,7 @@ export const courses: Course[] = [
     slug: "council-ai",
     group: "council",
     title: "AI 의정교육",
+    lead: "지역 현안 자료로 조례 검토 메모, 예산 질의서, 5분 발언문을 직접 작성합니다.",
     audience: "지방의원·정책지원관·전문위원·의회사무국",
     outcome: "위험 점검표, 조례·법령 검토 메모, 행정사무감사 자료요구서, 예산 질의서, 5분 발언문, 보도자료",
     format: "3시간, 1일, 2일, 4주 온라인",
@@ -44,6 +46,7 @@ export const courses: Course[] = [
     slug: "local-gov-staff",
     group: "public",
     title: "공무원 AI 실무교육",
+    lead: "보고서, 법령 검토 메모, 행정사무감사 답변자료를 쓰고 원문과 대조합니다.",
     audience: "중앙·지방 공무원과 공공기관 실무자",
     outcome: "보고서·검토의견서 초안, 법령·조례 검토 메모, 행정사무감사 답변자료, 보도자료와 주민 안내문",
     format: "2시간, 1일, 1박 2일",
@@ -66,6 +69,7 @@ export const courses: Course[] = [
     slug: "fcia-apex",
     group: "public",
     title: "FCIA APEX 정책 수용성 진단",
+    lead: "정책을 발표하기 전에 가상 시민 패널로 이해관계자별 반응을 살펴봅니다.",
     audience: "단체장·지자체 정책팀·의회",
     outcome: "이해관계자 집단과 메시지별로 예상 지지와 반발을 정리한 진단 보고서와 메시지 전략",
     format: "가상 시민 모의실험과 실측 교차검증",
@@ -82,6 +86,7 @@ export const courses: Course[] = [
     slug: "ai-literacy",
     group: "business",
     title: "AI 활용교육",
+    lead: "업무에 필요한 도구나 웹사이트를 AI 코딩 도구로 만들어 배포합니다.",
     audience: "실무자·기획자·프로젝트 관리자, 코딩 입문자",
     outcome: "본인 업무에 필요한 도구나 웹사이트를 만들어 배포합니다.",
     format: "도구 설치부터 배포까지 실습",
@@ -98,6 +103,7 @@ export const courses: Course[] = [
     slug: "data-agent",
     group: "business",
     title: "AI 데이터 에이전트 과정",
+    lead: "데이터 오류를 찾고 지표를 정의한 뒤, 데이터 에이전트를 만들어 답변을 채점합니다.",
     audience: "AI 도입과 데이터 업무를 맡은 재직자, 코딩 경험이 없는 기획·사업 담당자",
     outcome: "데이터 충돌 탐지 코드, 메타데이터 목록 생성기, 지표 정의서, 에이전트 채점 코드",
     format: "주 1회 3시간, 단계별 수강",
@@ -120,6 +126,7 @@ export const courses: Course[] = [
     slug: "ai-writing",
     group: "business",
     title: "AI 글쓰기",
+    lead: "자료 조사부터 퇴고와 사실 확인까지 본인 원고로 실습합니다.",
     audience: "보고서·원고·보도자료·단행본 작성자",
     outcome: "본인 문체로 다듬고 사실과 출처를 확인한 발행용 원고",
     format: "본인 원고·문서로 실습",
@@ -136,6 +143,7 @@ export const courses: Course[] = [
     slug: "solo-media",
     group: "business",
     title: "AI 1인매체 운영",
+    lead: "소재 수집부터 편집, 정기 발행까지 본인 채널에 맞춰 설정합니다.",
     audience: "1인 미디어·뉴스레터·블로그·유튜브 운영자",
     outcome: "본인 채널에서 소재 수집부터 편집, 정기 발행과 배포까지 자동화하는 절차",
     format: "본인 채널로 실습",
