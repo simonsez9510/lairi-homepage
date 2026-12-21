@@ -14,7 +14,7 @@
   border-radius: 36px;
   background:
     linear-gradient(90deg, var(--color-deep), rgb(11 26 18 / 0.94) 52%, rgb(11 26 18 / 0.36)),
-    url("/media/highlands-poster.jpg") 82% 28% / cover no-repeat,
+    url("/media/cliffs-poster.jpg") 100% 62% / cover no-repeat,
     var(--color-deep);
   color: var(--color-deep-ink);
   animation: head-in 800ms var(--ease-expo) both;
@@ -262,7 +262,7 @@
   .head {
     background:
       linear-gradient(180deg, rgb(11 26 18 / 0.74), rgb(11 26 18 / 0.94)),
-      url("/media/highlands-poster-m.jpg") 50% 40% / cover no-repeat,
+      url("/media/cliffs-poster-m.jpg") 100% 62% / cover no-repeat,
       var(--color-deep);
   }
 

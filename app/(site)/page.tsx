@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HomeStage } from "@/components/HomeStage";
 import { Newsroom } from "@/components/Newsroom";
-import { researchSummary } from "@/components/ProofStrip";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { audiences } from "@/data/education";
 import { contactDetails, director, featuredResearch, mainNav, recentItems, services, teamMembers } from "@/data/home";
@@ -10,9 +9,9 @@ import s from "./home.module.css";
 
 const SLOGAN = ["지역의", "답은", "지역", "안에", "있다"];
 const CARD_CROPS = [
-  { backgroundPosition: "97% 2%", backgroundSize: "340%" },
-  { backgroundPosition: "27% 84%", backgroundSize: "310%" },
-  { backgroundPosition: "72% 86%", backgroundSize: "300%" },
+  { backgroundPosition: "0% 100%", backgroundSize: "340%" },
+  { backgroundPosition: "78% 8%", backgroundSize: "340%" },
+  { backgroundPosition: "96% 72%", backgroundSize: "340%" },
 ];
 
 const order = (value: number) => ({ "--d": value }) as React.CSSProperties;
@@ -27,19 +26,6 @@ function Arrow() {
   );
 }
 
-function Stat({ label, value, unit }: { label: string; value: number; unit: string }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        <span className="sr-only">{value}</span>
-        <span className={st.num} style={{ "--n": value } as React.CSSProperties} aria-hidden="true" />
-        <small>{unit}</small>
-      </dd>
-    </div>
-  );
-}
-
 function Meta({ type, meta }: { type: string; meta: string }) {
   return (
     <div className={s.meta}>
@@ -50,7 +36,6 @@ function Meta({ type, meta }: { type: string; meta: string }) {
 }
 
 export default function HomePage() {
-  const { count, agencies, councils, period } = researchSummary;
   const jobs = mainNav.filter((item) => item.copy);
   const news = services.find((svc) => svc.key === "news");
   const contacts = contactDetails.filter(({ label }) => ["담당", "전화", "이메일"].includes(label));
@@ -77,39 +62,17 @@ export default function HomePage() {
                 <a className={st.ghost} href="#services">맡길 수 있는 일</a>
               </div>
             </div>
-            <dl className={`${st.stats} ${st.rise}`} style={order(5)}>
-              <Stat label="의뢰받은 연구" value={count} unit="건" />
-              <Stat label="의뢰 기관" value={agencies.length} unit="곳" />
-              <Stat label="그중 지방의회" value={councils} unit="곳" />
-              <div className={st.statsNote}>
-                <span>{period} 집계</span>
-                <Link className={st.link} href="/track">연구 실적 보기<Arrow /></Link>
-              </div>
-            </dl>
           </div>
         </div>
 
-        <div className={`${st.beat} ${st.beat2}`} data-at="0.36">
+        <div className={`${st.beat} ${st.beat2}`} data-at="0.7">
           <div className={`wrap ${st.inner}`} data-fit>
             <p className={st.slogan}>
               {SLOGAN.map((word, i) => (
                 <span key={i} style={index(i)}>{word}{i < SLOGAN.length - 1 ? "\u00a0" : ""}</span>
               ))}
             </p>
-            <p className={st.sloganSub}>{jobs[0].copy}</p>
-          </div>
-        </div>
-
-        <div className={`${st.beat} ${st.beat3}`} data-at="0.8">
-          <div className={`wrap ${st.inner}`} data-fit>
-            <div className={st.panel}>
-              <h2>함께한 기관</h2>
-              <p>{period}에 연구를 의뢰한 기관 {agencies.length}곳입니다.</p>
-              <ul className={st.agencies}>
-                {agencies.map((name, i) => <li key={name} style={index(i)}>{name}</li>)}
-              </ul>
-              <Link className={st.link} href="/track">연구 실적 보기<Arrow /></Link>
-            </div>
+            <p className={st.sloganSub}>지역 현장의 문제를 조사해 조례와 정책 대안으로 연결합니다.</p>
           </div>
         </div>
       </HomeStage>

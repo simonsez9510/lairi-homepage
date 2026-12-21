@@ -42,7 +42,7 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
       settled = true;
       if (Math.abs(goal - smooth) < 0.0005) smooth = goal;
       el!.style.setProperty("--p", smooth.toFixed(4));
-      el!.dataset.live = smooth < 0.16 ? "1" : smooth < 0.5 ? "2" : "3";
+      el!.dataset.live = smooth < 0.24 ? "1" : "2";
       if (smooth !== goal) tick();
     }
 
@@ -96,7 +96,7 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
     if (reduce.matches || saveData) return;
 
     v.muted = true;
-    v.src = matchMedia("(max-width: 768px)").matches ? "/media/highlands-720.mp4" : "/media/highlands-1600.mp4";
+    v.src = matchMedia("(max-width: 768px)").matches ? "/media/cliffs-1080.mp4" : "/media/cliffs-1600.mp4";
     const onPlaying = () => setPlayable(true);
     const onPlay = () => setPaused(false);
     const onPause = () => setPaused(true);
@@ -144,8 +144,8 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
       <div ref={pin} className={st.pin}>
         <div className={st.plate} aria-hidden="true">
           <picture>
-            <source media="(max-width: 768px)" srcSet="/media/highlands-poster-m.jpg" />
-            <img className={st.media} src="/media/highlands-poster.jpg" alt="" />
+            <source media="(max-width: 768px)" srcSet="/media/cliffs-poster-m.jpg" />
+            <img className={st.media} src="/media/cliffs-poster.jpg" alt="" />
           </picture>
           <video ref={video} className={`${st.media} ${st.video}`} data-ready={playable}
             muted loop playsInline preload="none" tabIndex={-1} />
