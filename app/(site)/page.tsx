@@ -134,8 +134,8 @@ export default function HomePage() {
 
           <section className={`${s.block} ${s.split}`}>
             <div className={s.splitHead} data-reveal>
-              <h2>대상별 교육</h2>
-              <p>{audiences.map(({ label }) => label).join(", ")}로 나누어 과정을 안내합니다.</p>
+              <h2>교육 과정</h2>
+              <p>의회 연수부터 실무자 교육까지 진행합니다.</p>
               <Link className="textlink" href="/education">전체 과정 비교</Link>
             </div>
             <ol className={s.rows}>
