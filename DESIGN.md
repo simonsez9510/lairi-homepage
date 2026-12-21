@@ -21,14 +21,14 @@
   --color-accent: #15803d;       /* LAIRI green-700: 글자·링크·CTA 채움 (흰 글자 대비 5:1) */
   --color-accent-mark: #16a34a;  /* green-600: 밑줄 같은 글자 아닌 표시만 */
   --color-night: #0f172a;  --color-night-accent: #4ade80;   /* 어두운 띠(슬로건·문의) */
-  --font-display: Hahmlet;       /* h1~h3만 */
+  --font-display: Pretendard;    /* h1~h3, 굵기 600, 자간 -0.035em */
   --font-body: Pretendard;       /* 그 밖 전부 */
 }
 ```
 간격 `--space-1`~`--space-30`(4px 단위), 구역 간격 `--section-gap` 120px(태블릿 80, 모바일 64).
 
 ## 구성 규칙
-- 섹션은 굵은 윗괘선(2px 잉크) + 큰 제목(Hahmlet) + 오른쪽 링크로 연다.
+- 섹션은 굵은 윗괘선(2px 잉크) + 큰 제목(Pretendard 600) + 오른쪽 링크로 연다.
 - 목록은 카드가 아니라 괘선으로 나눈 칸. 아이콘 타일·그림자 카드·카드 안 카드 금지.
 - 워드마크: 공용 기준 시안1 CSS(검은 테두리 + 검은 상자 「지방자치」 + 「혁신연구원」). 헤더 18px, 바닥글 22px.
 - CTA는 pill, 초록 채움 1종. 보조 행동은 밑줄 링크(`.textlink`).
@@ -39,7 +39,7 @@
 - 상담은 유형별 선택 항목과 공통 입력을 구분하고, 전화와 메일을 함께 표시한다.
 
 ## 공용 기준 개정 반영 (2026-11-14)
-홈에서 정한 4가지(제목 Hahmlet, 머리말 없음, CTA green-700, 메뉴 외부 링크 ↗)를 `lairi-design-system`에 반영했다(805a0c6). 지금은 홈과 공용 기준 사이에 다른 점이 없다.
+홈에서 정한 4가지(제목 Hahmlet, 머리말 없음, CTA green-700, 메뉴 외부 링크 ↗)를 `lairi-design-system`에 반영했다(805a0c6). 2026-12-21 개편 시안에서 제목을 Pretendard로 바꿨다(원장 결정). 공용 기준의 제목 글꼴은 아직 Hahmlet이며 최종안을 정할 때 함께 고친다.
 
 ## Motion
 - Character: still. hover·active 색과 1px 눌림만, 140ms. reduced motion에서 즉시.
