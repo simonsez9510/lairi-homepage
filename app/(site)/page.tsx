@@ -59,7 +59,7 @@ export default function HomePage() {
                 <Link className={st.primary} href="/contact">
                   상담 신청<span className={st.arrow}><Arrow /></span>
                 </Link>
-                <a className={st.ghost} href="#services">맡길 수 있는 일</a>
+                <a className={st.ghost} href="#services">주요 업무</a>
               </div>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function HomePage() {
         <div className="wrap">
           <section className={s.block} id="services">
             <div className={s.head} data-reveal>
-              <h2>맡길 수 있는 일</h2>
+              <h2>주요 업무</h2>
               <p>연구용역, 교육, AI 의정지원으로 나누어 안내합니다. 항목을 누르면 자세한 내용을 볼 수 있습니다.</p>
             </div>
             <ul className={s.cards}>
