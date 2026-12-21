@@ -39,6 +39,13 @@
   --color-night-accent: #4ade80;
   --color-night-rule: rgb(248 250 252 / 0.16);
   --color-shadow: rgb(15 23 42 / 0.18);
+  --color-deep: #0b1a12;
+  --color-deep-2: #12271b;
+  --color-deep-ink: #f4f7f2;
+  --color-deep-muted: rgb(244 247 242 / 0.76);
+  --color-deep-rule: rgb(244 247 242 / 0.2);
+  --color-glass: rgb(244 247 242 / 0.12);
+  --shadow-float: 0 1px 2px rgb(11 26 18 / 0.08), 0 10px 30px rgb(11 26 18 / 0.12);
 
   --font-display: "Hahmlet", "Pretendard", "Noto Serif KR", serif;
   --font-body: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -70,6 +77,9 @@
   --section-gap: var(--space-30);
   --radius-pill: 999px;
   --radius-shot: 12px;
+  --radius-card: 28px;
+  --header-h: 88px;
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-micro: 140ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -86,6 +96,7 @@ body {
 }
 
 html {
+  background: var(--color-paper);
   scroll-padding-top: 120px;
   scrollbar-color: var(--color-muted) var(--color-paper);
 }
@@ -152,8 +163,12 @@ a {
   padding-inline: var(--gutter);
 }
 
+.site-main {
+  overflow-x: clip;
+}
+
 .page-stack {
-  padding-block: var(--space-16) var(--section-gap);
+  padding-block: var(--space-3) var(--section-gap);
 }
 
 .skip-link {
@@ -241,6 +256,12 @@ a {
 
 .textlink:active {
   color: var(--color-accent-strong);
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --header-h: 76px;
+  }
 }
 
 @media (max-width: 960px) {

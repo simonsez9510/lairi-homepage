@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         본문으로 건너뛰기
       </a>
       <Header />
-      <main id="main" className="overflow-hidden">
+      <main id="main" className="site-main">
         {children}
       </main>
       <Footer />

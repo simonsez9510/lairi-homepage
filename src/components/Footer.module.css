@@ -1,8 +1,10 @@
-/* Hallmark · checked: 2026-11-14 · genre: editorial · theme: brand · redesign: full · system: app/globals.css :root */
 .footer {
-  padding-block: var(--space-12) var(--space-16);
-  border-block-start: 2px solid var(--color-rule-strong);
-  background: var(--color-sheet);
+  --color-focus: #fff;
+  position: relative;
+  z-index: 5;
+  padding-block: var(--space-16) var(--space-16);
+  background: var(--color-deep);
+  color: var(--color-deep-ink);
   font-size: var(--text-small);
 }
 
@@ -25,7 +27,11 @@
   gap: 0.55em;
   padding: 0.2em 0.55em 0.2em 0.2em;
   border: 0.1em solid var(--color-ink);
-  font-size: 22px;
+  outline: 8px solid var(--color-sheet);
+  margin: 8px;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -38,20 +44,29 @@
   font-weight: 500;
 }
 
+.about > p:nth-child(2) {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .address {
-  color: var(--color-ink-2);
+  color: var(--color-deep-muted);
   font-style: normal;
 }
 
 .copy {
-  color: var(--color-muted);
+  color: var(--color-deep-muted);
 }
 
 .services h2 {
   margin-block-end: var(--space-2);
+  font-family: var(--font-body);
   font-size: var(--text-small);
   font-weight: 600;
-  color: var(--color-muted);
+  letter-spacing: 0;
+  color: var(--color-deep-muted);
 }
 
 .services ul {
@@ -67,7 +82,7 @@
   display: grid;
   gap: 0;
   padding-block: var(--space-3);
-  border-block-start: 1px solid var(--color-rule);
+  border-block-start: 1px solid var(--color-deep-rule);
 }
 
 .services a {
@@ -81,26 +96,23 @@
 .services a b {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-mark);
+  text-decoration-color: var(--color-night-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
   transition: color var(--dur-micro) var(--ease-out);
 }
 
 .services a span {
-  color: var(--color-muted);
+  color: var(--color-deep-muted);
 }
 
-.services a:hover b {
-  color: var(--color-accent);
-}
-
+.services a:hover b,
 .services a:active b {
-  color: var(--color-accent-strong);
+  color: var(--color-night-accent);
 }
 
 .services small {
-  color: var(--color-muted);
+  color: var(--color-deep-muted);
   font-size: var(--text-caption);
 }
 

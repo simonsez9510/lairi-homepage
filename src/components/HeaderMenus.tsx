@@ -37,7 +37,7 @@ export function HeaderMenus() {
 
   return (
     <nav
-      className={`wrap ${s.bar}`}
+      className={s.bar}
       aria-label="주요 메뉴"
       ref={nav}
       onBlur={(event) => {
