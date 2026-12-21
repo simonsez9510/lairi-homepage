@@ -33,8 +33,8 @@
   line-height: 1.35;
 }
 .detail ul { margin-top: var(--space-4); }
-.detail li { font-size: 1rem; }
-.detail strong { display: block; font-weight: 600; }
+.detail :is(p, li) { color: var(--color-ink-2); font-size: 1rem; }
+.detail strong { display: block; color: var(--color-ink); font-weight: 600; }
 .detail ol { list-style: decimal; padding-left: var(--space-6); }
 .detail ol li { padding-bottom: var(--space-2); }
 .detail ol li::marker { color: var(--color-accent); font-weight: 600; }

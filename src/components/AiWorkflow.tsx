@@ -1,12 +1,10 @@
-import Link from "next/link";
-import { NewWindow } from "./NewWindow";
-import { aiSteps, links } from "@/data/home";
+import { aiSteps } from "@/data/home";
 import p from "./page.module.css";
 import { SectionHeader } from "./SectionHeader";
 
 export function AiWorkflow() {
   return (
-    <section className="wrap" id="ai" aria-labelledby="ai-title">
+    <section id="ai" aria-labelledby="ai-title">
       <SectionHeader
         id="ai-title"
         title="AI 의정지원"
@@ -21,10 +19,6 @@ export function AiWorkflow() {
           </li>
         ))}
       </ol>
-      <div className={p.actions}>
-        <Link className="btn" href="/contact?type=ai">AI 도입 상담 신청</Link>
-        <NewWindow href={links.ai}>자치아이 바로가기</NewWindow>
-      </div>
     </section>
   );
 }

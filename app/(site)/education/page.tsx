@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { NewWindow } from "@/components/NewWindow";
 import { audiences, courses } from "@/data/education";
@@ -16,7 +17,7 @@ export default function EducationPage() {
     <div className="wrap page-stack">
       <SectionHeader title="교육·강의" copy="대상과 진행 형식을 비교하고 과정명을 선택하면 실습 내용과 결과물을 볼 수 있습니다." />
       <div className={`${p.line} ${p.ruled}`}>
-        <h2>대상별 교육 과정</h2>
+        <h2>교육 과정</h2>
         <Link className="textlink" href="/education/decks">강의 자료실</Link>
       </div>
       <table className={s.table}>
@@ -35,9 +36,6 @@ export default function EducationPage() {
           </tbody>
         ))}
       </table>
-      <div className={p.actions}>
-        <Link className="btn" href="/contact?type=education">교육·강의 상담 신청</Link>
-      </div>
       <section className={p.section}>
         <h2>교재 『지방의정 AI로 혁신하라』</h2>
         <div className={p.cell}>
@@ -45,6 +43,7 @@ export default function EducationPage() {
           <NewWindow href={`${director.site}/books/ai-council`}>교재 상세 보기</NewWindow>
         </div>
       </section>
+      <PageActions href="/contact?type=education" label="교육·강의 상담 신청" />
     </div>
   );
 }

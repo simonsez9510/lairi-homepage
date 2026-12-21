@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PageActions } from "@/components/PageActions";
 import { Team } from "@/components/Team";
 
 export const metadata: Metadata = {
@@ -8,8 +10,11 @@ export const metadata: Metadata = {
 
 export default function TeamPage() {
   return (
-    <div className="page-stack">
+    <div className="wrap page-stack">
       <Team />
+      <PageActions>
+        <Link className="textlink" href="/about">연구원 소개</Link>
+      </PageActions>
     </div>
   );
 }

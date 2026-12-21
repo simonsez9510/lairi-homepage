@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { courses, findCourse } from "@/data/education";
 import p from "@/components/page.module.css";
@@ -52,11 +53,10 @@ export default async function CoursePage(props: Props) {
           <ol>{course.curriculum.map((item) => <li key={item}>{item}</li>)}</ol>
         </section>
       </div>
-      <div className={p.actions}>
-        <Link className="btn" href={`/contact?type=education&course=${course.slug}`}>이 과정 상담 신청</Link>
+      <PageActions href={`/contact?type=education&course=${course.slug}`} label="이 과정 상담 신청">
         <Link className="textlink" href="/education">전체 교육 과정</Link>
         <Link className="textlink" href="/education/decks">강의 자료실</Link>
-      </div>
+      </PageActions>
     </article>
   );
 }

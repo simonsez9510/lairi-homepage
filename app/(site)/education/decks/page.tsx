@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { NewWindow } from "@/components/NewWindow";
 import { decks } from "@/data/education";
@@ -26,10 +27,9 @@ export default function DecksPage() {
           </article>
         ))}
       </div>
-      <div className={p.actions}>
-        <Link className="btn" href="/contact?type=education">교육·강의 상담 신청</Link>
+      <PageActions href="/contact?type=education" label="교육·강의 상담 신청">
         <Link className="textlink" href="/education">전체 교육 과정</Link>
-      </div>
+      </PageActions>
     </div>
   );
 }

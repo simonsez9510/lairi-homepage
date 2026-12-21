@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { FeaturedResearch } from "@/components/FeaturedResearch";
 import { Newsroom } from "@/components/Newsroom";
 import { NewWindow } from "@/components/NewWindow";
+import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { links } from "@/data/home";
 import p from "@/components/page.module.css";
@@ -24,10 +25,8 @@ export default function NewsPage() {
         </div>
         <Newsroom />
       </section>
-      <section className={p.section}>
-        <h2>연구 결과</h2>
-        <Link className="textlink" href="/research/2045">광복100년(2045) 대한민국 비전과 과제 선정을 위한 예비 연구</Link>
-      </section>
+      <FeaturedResearch />
+      <PageActions />
     </div>
   );
 }

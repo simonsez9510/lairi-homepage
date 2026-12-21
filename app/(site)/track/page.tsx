@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PageActions } from "@/components/PageActions";
 import { ResearchTimeline } from "@/components/ResearchTimeline";
 
 export const metadata: Metadata = {
@@ -8,8 +10,11 @@ export const metadata: Metadata = {
 
 export default function TrackPage() {
   return (
-    <div className="page-stack">
+    <div className="wrap page-stack">
       <ResearchTimeline />
+      <PageActions href="/contact?type=research" label="연구용역·자문 상담 신청">
+        <Link className="textlink" href="/research">연구 분야</Link>
+      </PageActions>
     </div>
   );
 }

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { AiWorkflow } from "@/components/AiWorkflow";
+import { NewWindow } from "@/components/NewWindow";
+import { PageActions } from "@/components/PageActions";
+import { links } from "@/data/home";
 
 export const metadata: Metadata = {
   title: "AI 의정지원 - 지방자치혁신연구원",
@@ -8,8 +11,11 @@ export const metadata: Metadata = {
 
 export default function AiPage() {
   return (
-    <div className="page-stack">
+    <div className="wrap page-stack">
       <AiWorkflow />
+      <PageActions href="/contact?type=ai" label="AI 도입 상담 신청">
+        <NewWindow href={links.ai}>자치아이 바로가기</NewWindow>
+      </PageActions>
     </div>
   );
 }

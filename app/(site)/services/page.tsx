@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { consulting, findCourse } from "@/data/education";
 import { fieldIndex } from "@/data/home";
@@ -26,7 +27,7 @@ export default function ServicesPage() {
           {fieldIndex.map(({ title, scope, projects }) => (
             <article className={p.cell} key={title}>
               <h3>{title}</h3>
-              <p>{scope}</p>
+              <span className={p.label}>{scope}</span>
               <ul className={p.list}>
                 {projects.map(([name, year]) => (
                   <li className={p.line} key={name}><span>{name}</span><time>{year}</time></li>
@@ -46,20 +47,16 @@ export default function ServicesPage() {
       </section>
       <section className={p.section}>
         <h2>{diagnosis.title}</h2>
-        <div className={`${p.cols} ${p.cols2}`}>
-          <div className={p.cell}>
-            <p>{diagnosis.method}</p>
-            <p>이해관계자 8개 집단과 메시지 4종을 조합해 예상 지지와 반발을 분석합니다.</p>
-          </div>
-          <div className={p.cell}>
-            <Link className="textlink" href="/fcia-apex">FCIA APEX 소개</Link>
+        <div className={p.cell}>
+          <p>{diagnosis.method}</p>
+          <p>이해관계자 8개 집단과 메시지 4종을 조합해 예상 지지와 반발을 분석합니다.</p>
+          <div className={p.links}>
             <Link className="textlink" href="/education/fcia-apex">정책 수용성 진단 과정</Link>
+            <Link className="textlink" href="/fcia-apex">FCIA APEX 소개</Link>
           </div>
         </div>
       </section>
-      <div className={p.actions}>
-        <Link className="btn" href="/contact?type=research">연구용역·자문 상담 신청</Link>
-      </div>
+      <PageActions href="/contact?type=research" label="연구용역·자문 상담 신청" />
     </div>
   );
 }
