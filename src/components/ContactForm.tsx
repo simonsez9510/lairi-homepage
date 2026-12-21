@@ -177,10 +177,10 @@ function Inquiry({ courses, fields, initialType, initialCourse, restarted, onRes
           <span>개인정보 수집·이용에 동의합니다. (필수){errorText("consentCollect")}</span>
         </label>
         <Terms rows={[
-          ["이전받는 자", "Supabase Pte. Ltd. (privacy@supabase.com)"],
+          ["이전받는 자", "① Supabase Pte. Ltd. (privacy@supabase.com) ② Upstash, Inc. (privacy@upstash.com)"],
           ["국가와 방법", "일본(도쿄). 신청할 때 암호화 통신으로 전송"],
-          ["이전 항목", "이름, 연락처, 소속, 상담 선택 항목과 문의 내용"],
-          ["목적과 기간", "신청 내용 저장·보관, 접수일부터 1년"],
+          ["이전 항목", "① 이름, 연락처, 소속, 상담 선택 항목과 문의 내용 ② 접속 주소 변환값"],
+          ["목적과 기간", "① 신청 내용 저장·보관, 접수일부터 1년 ② 반복 신청 제한, 10분"],
         ]} />
         <label>
           <input type="checkbox" name="consentTransfer" value="yes" required {...errorProps("consentTransfer")} />
