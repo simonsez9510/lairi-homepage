@@ -187,27 +187,6 @@
   font-size: clamp(1rem, 1.4vw, 1.1875rem);
 }
 
-.pause {
-  position: absolute;
-  inset: calc(var(--header-h) + 4px) var(--gutter) auto auto;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid rgb(255 255 255 / 0.3);
-  border-radius: var(--radius-pill);
-  background: rgb(11 26 18 / 0.55);
-  color: #fff;
-  font-size: var(--text-caption);
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(14px);
-}
-
-.pause:hover { background: rgb(11 26 18 / 0.8); }
-
 .progress { display: none; }
 
 .stage[data-mode="pinned"] {
@@ -309,8 +288,6 @@
   .lede { margin-block-start: var(--space-4); }
   .actions { margin-block-start: var(--space-6); }
   .primary, .ghost { min-height: 48px; }
-  .pause { width: 44px; padding: 0; justify-content: center; }
-  .pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (max-width: 420px) {

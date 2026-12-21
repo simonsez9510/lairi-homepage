@@ -3,16 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import st from "./HomeStage.module.css";
 
+const SLOW_AT = 3400;
+const STOP_AT = 4800;
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 export function HomeStage({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const stoppedByUser = useRef(false);
   const [mode, setMode] = useState<"static" | "pinned">("static");
   const [playable, setPlayable] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const el = root.current;
@@ -97,47 +98,33 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
 
     v.muted = true;
     v.src = matchMedia("(max-width: 768px)").matches ? "/media/cliffs-1080.mp4" : "/media/cliffs-1600.mp4";
-    const onPlaying = () => setPlayable(true);
-    const onPlay = () => setPaused(false);
-    const onPause = () => setPaused(true);
-    v.addEventListener("playing", onPlaying, { once: true });
-    v.addEventListener("play", onPlay);
-    v.addEventListener("pause", onPause);
-    v.play().catch(() => {});
+    let raf = 0;
+    let startedAt = 0;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (stoppedByUser.current) return;
-      if (entry.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-    observer.observe(v);
-
-    const onReduce = () => {
-      if (!reduce.matches) return;
-      stoppedByUser.current = true;
+    function settle(now: number) {
+      const elapsed = now - startedAt;
+      if (elapsed >= STOP_AT) return v!.pause();
+      if (elapsed > SLOW_AT) v!.playbackRate = Math.max(0.1, 1 - (elapsed - SLOW_AT) / (STOP_AT - SLOW_AT));
+      raf = requestAnimationFrame(settle);
+    }
+    const onPlaying = () => {
+      setPlayable(true);
+      startedAt = performance.now();
+      raf = requestAnimationFrame(settle);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
       v.pause();
     };
-    reduce.addEventListener("change", onReduce);
+    v.addEventListener("playing", onPlaying, { once: true });
+    v.play().catch(() => {});
+    reduce.addEventListener("change", stop);
     return () => {
       v.removeEventListener("playing", onPlaying);
-      v.removeEventListener("play", onPlay);
-      v.removeEventListener("pause", onPause);
-      observer.disconnect();
-      reduce.removeEventListener("change", onReduce);
+      reduce.removeEventListener("change", stop);
+      stop();
     };
   }, []);
-
-  function toggle() {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) {
-      stoppedByUser.current = false;
-      v.play().catch(() => {});
-    } else {
-      stoppedByUser.current = true;
-      v.pause();
-    }
-  }
 
   return (
     <section ref={root} className={st.stage} data-mode={mode}>
@@ -148,20 +135,10 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
             <img className={st.media} src="/media/cliffs-poster.jpg" alt="" />
           </picture>
           <video ref={video} className={`${st.media} ${st.video}`} data-ready={playable}
-            muted loop playsInline preload="none" tabIndex={-1} />
+            muted playsInline preload="none" tabIndex={-1} />
           <div className={st.scrim} />
           <div className={st.shade} />
         </div>
-        {playable && (
-          <button type="button" className={st.pause} onClick={toggle}>
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-              {paused
-                ? <path d="M3 1.5v11l9-5.5z" fill="currentColor" />
-                : <path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z" fill="currentColor" />}
-            </svg>
-            <span>{paused ? "배경 영상 재생" : "배경 영상 멈춤"}</span>
-          </button>
-        )}
         {children}
         <div className={st.progress} aria-hidden="true"><span /></div>
       </div>
