@@ -52,7 +52,6 @@ export default function ServicesPage() {
           <p>이해관계자 8개 집단과 메시지 4종을 조합해 예상 지지와 반발을 분석합니다.</p>
           <div className={p.links}>
             <Link className="textlink" href="/education/fcia-apex">정책 수용성 진단 과정</Link>
-            <Link className="textlink" href="/fcia-apex">FCIA APEX 소개</Link>
           </div>
         </div>
       </section>
