@@ -16,7 +16,7 @@ export default function ContactPage() {
   }));
   return (
     <div className="wrap page-stack">
-      <SectionHeader title="상담 신청" copy="시안은 입력 내용을 보내거나 저장하지 않습니다. 실제 상담은 전화나 메일로 신청해 주세요." />
+      <SectionHeader title="상담 신청" copy="상담은 전화나 메일로 받습니다. 아래 항목은 문의할 내용을 정리하는 데 쓰며, 입력한 내용은 전송되거나 저장되지 않습니다." />
       <Contact />
       <Suspense fallback={<p role="status">상담 항목을 준비하고 있습니다.</p>}>
         <ContactForm courses={options} fields={fieldIndex.map(({ title }) => title)} />

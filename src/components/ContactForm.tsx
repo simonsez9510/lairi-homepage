@@ -143,7 +143,7 @@ function Inquiry({ courses, fields, initialType, initialCourse }: Options & { in
         {summary.length > 0 && (
           <section className={s.summary} tabIndex={-1} ref={summaryRef}>
             <h2>입력 요약</h2>
-            <p>시안 화면이라 접수되지 않습니다. 전화 또는 메일로 문의해 주세요</p>
+            <p>아직 접수된 것은 아닙니다. 이 내용을 전화나 메일로 알려 주세요.</p>
             <dl>
               {summary.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
