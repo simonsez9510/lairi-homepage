@@ -15,27 +15,28 @@ export const metadata = {
 export default function EducationPage() {
   return (
     <div className="wrap page-stack">
-      <SectionHeader title="교육·강의" copy="대상과 진행 형식을 비교하고 과정명을 선택하면 실습 내용과 결과물을 볼 수 있습니다." />
+      <SectionHeader title="교육·강의" copy="대상과 진행 형식을 비교하고 과정을 선택하면 실습 내용과 결과물을 볼 수 있습니다." />
       <div className={`${p.line} ${p.ruled}`}>
         <h2>교육 과정</h2>
         <Link className="textlink" href="/education/decks">강의 자료실</Link>
       </div>
-      <table className={s.table}>
-        <caption className="sr-only">교육 과정별 대상과 진행 형식</caption>
-        <thead><tr><th scope="col">과정</th><th scope="col">대상</th><th scope="col">진행 형식</th></tr></thead>
-        {audiences.map(({ id, label }) => (
-          <tbody key={id} id={id}>
-            <tr><th className={s.group} scope="rowgroup" colSpan={3}>{label}</th></tr>
-            {courses.filter((course) => course.group === id).map(({ slug, title, audience, format }) => (
-              <tr key={slug}>
-                <th scope="row"><Link className="textlink" href={`/education/${slug}`}>{title}</Link></th>
-                <td>{audience}</td>
-                <td>{format}</td>
-              </tr>
+      {audiences.map(({ id, label }) => (
+        <section key={id} id={id} className={s.group} aria-labelledby={`${id}-title`}>
+          <h3 id={`${id}-title`}>{label}</h3>
+          <ul className={s.cards} role="list">
+            {courses.filter((course) => course.group === id).map(({ slug, title, lead, audience, format }) => (
+              <li key={slug} className={s.card}>
+                <h4><Link href={`/education/${slug}`}>{title}</Link></h4>
+                <p>{lead}</p>
+                <dl>
+                  <div><dt>대상</dt><dd>{audience}</dd></div>
+                  <div><dt>진행 형식</dt><dd>{format}</dd></div>
+                </dl>
+              </li>
             ))}
-          </tbody>
-        ))}
-      </table>
+          </ul>
+        </section>
+      ))}
       <section className={p.section}>
         <h2>교재 『지방의정 AI로 혁신하라』</h2>
         <div className={p.cell}>
