@@ -7,6 +7,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 export function HomeStage({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stoppedByUser = useRef(false);
   const [mode, setMode] = useState<"static" | "pinned">("static");
@@ -22,14 +23,14 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
     let smooth = 0;
     let settled = false;
 
-    const runway = () => el.offsetHeight - innerHeight;
+    const runway = () => el.offsetHeight - (pin.current?.offsetHeight ?? innerHeight);
     const target = () => (runway() > 0 ? clamp(-el.getBoundingClientRect().top / runway()) : 0);
 
     function fits() {
       const header = parseFloat(getComputedStyle(el!).getPropertyValue("--header-h")) || 88;
       return [...el!.querySelectorAll<HTMLElement>("[data-fit]")].every((inner) => {
         const content = [...inner.children].reduce((sum, child) => sum + (child as HTMLElement).offsetHeight, 0);
-        return content + header + 56 <= innerHeight;
+        return content + header + 80 <= document.documentElement.clientHeight;
       });
     }
 
@@ -50,7 +51,7 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
     }
 
     function evaluate() {
-      const next = !reduce.matches && innerHeight >= 520 && fits();
+      const next = !reduce.matches && document.documentElement.clientHeight >= 520 && fits();
       if (next !== pinned) {
         pinned = next;
         settled = false;
@@ -68,7 +69,7 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
       const beat = (event.target as Element).closest<HTMLElement>("[data-at]");
       if (!beat) return;
       const at = Number(beat.dataset.at);
-      if (Math.abs(target() - at) < 0.1) return;
+      if (Math.abs(target() - at) < 0.04) return;
       scrollTo({ top: el!.getBoundingClientRect().top + scrollY + at * runway() });
     }
 
@@ -97,7 +98,11 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
     v.muted = true;
     v.src = matchMedia("(max-width: 768px)").matches ? "/media/highlands-720.mp4" : "/media/highlands-1600.mp4";
     const onPlaying = () => setPlayable(true);
+    const onPlay = () => setPaused(false);
+    const onPause = () => setPaused(true);
     v.addEventListener("playing", onPlaying, { once: true });
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
     v.play().catch(() => {});
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -111,11 +116,12 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
       if (!reduce.matches) return;
       stoppedByUser.current = true;
       v.pause();
-      setPaused(true);
     };
     reduce.addEventListener("change", onReduce);
     return () => {
       v.removeEventListener("playing", onPlaying);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
       observer.disconnect();
       reduce.removeEventListener("change", onReduce);
     };
@@ -127,17 +133,15 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
     if (v.paused) {
       stoppedByUser.current = false;
       v.play().catch(() => {});
-      setPaused(false);
     } else {
       stoppedByUser.current = true;
       v.pause();
-      setPaused(true);
     }
   }
 
   return (
     <section ref={root} className={st.stage} data-mode={mode}>
-      <div className={st.pin}>
+      <div ref={pin} className={st.pin}>
         <div className={st.plate} aria-hidden="true">
           <picture>
             <source media="(max-width: 768px)" srcSet="/media/highlands-poster-m.jpg" />
@@ -148,7 +152,6 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
           <div className={st.scrim} />
           <div className={st.shade} />
         </div>
-        {children}
         {playable && (
           <button type="button" className={st.pause} onClick={toggle}>
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -159,6 +162,7 @@ export function HomeStage({ children }: { children: React.ReactNode }) {
             <span>{paused ? "배경 영상 재생" : "배경 영상 멈춤"}</span>
           </button>
         )}
+        {children}
         <div className={st.progress} aria-hidden="true"><span /></div>
       </div>
     </section>

@@ -12,7 +12,7 @@ export function RevealOnScroll() {
         (entry.target as HTMLElement).dataset.reveal = "in";
         observer.unobserve(entry.target);
       }
-    }, { threshold: 0.12 });
+    }, { rootMargin: "0px 0px -10% 0px" });
     for (const item of items) {
       if (item.getBoundingClientRect().top < innerHeight * 0.92) continue;
       item.dataset.reveal = "pending";
