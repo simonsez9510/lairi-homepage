@@ -8,14 +8,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "지방자치혁신연구원 - 지역의 답은 지역 안에 있다",
   description:
-    "지방의회와 지자체를 위한 정책연구, AI 의정지원, 데이터 기반 뉴스 인사이트를 제공하는 지방자치혁신연구원 홈 리디자인.",
+    "지방의회와 지자체를 위한 연구용역·자문, 교육·강의, AI 의정지원을 안내합니다.",
   metadataBase: new URL("https://home.jachiai.kr"),
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
     title: "지방자치혁신연구원 - 지역의 답은 지역 안에 있다",
-    description: "AI 기술과 정책 전문성의 결합으로 지방의정의 새로운 기준을 만듭니다.",
+    description: "지방의회와 지자체를 위한 연구용역·자문, 교육·강의, AI 의정지원을 안내합니다.",
     url: "/",
     siteName: "지방자치혁신연구원",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "지방자치혁신연구원 - 지역의 답은 지역 안에 있다",
-    description: "AI 기술과 정책 전문성의 결합으로 지방의정의 새로운 기준을 만듭니다.",
+    description: "지방의회와 지자체를 위한 연구용역·자문, 교육·강의, AI 의정지원을 안내합니다.",
     images: ["/og-image.png"],
   },
 };

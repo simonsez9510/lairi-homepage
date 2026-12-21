@@ -297,6 +297,14 @@ export const director = {
 };
 
 export const mainNav = [
+  { label: "연구용역·자문", href: "/services", copy: "조례 정비, 예산 분석, 복지 계획 수립 등 지역 현안을 조사하고 정책 대안을 제안합니다." },
+  { label: "교육·강의", href: "/education", copy: "의정 자료와 행정 문서 작성부터 데이터 분석까지, 각자 맡은 업무로 AI 활용법을 익힙니다." },
+  { label: "AI 의정지원", href: "/ai", copy: "자치아이로 조례안을 검토하고 예산을 비교하며 회의록에서 필요한 발언을 찾습니다." },
+  { label: "뉴스·자료", href: "/news" },
+  { label: "연구원", href: "/about" },
+];
+
+export const instituteNav = [
   { label: "연구원 소개", href: "/about" },
   { label: "연구 실적", href: "/track" },
   { label: "연구 분야", href: "/research" },

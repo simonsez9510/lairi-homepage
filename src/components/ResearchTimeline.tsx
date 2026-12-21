@@ -5,7 +5,7 @@ import { SectionHeader } from "./SectionHeader";
 export function ResearchTimeline() {
   return (
     <section className="wrap" id="track" aria-labelledby="track-title">
-      <SectionHeader id="track-title" title="수행 과제로 검증된 정책 연구 역량." copy="연구 실적은 공공기관이 협력 여부를 판단하는 가장 강한 근거입니다." />
+      <SectionHeader id="track-title" title="연구 실적" copy="연도별 연구 과제와 의뢰 기관입니다. 연구원이 자체 제작한 기사 아카이브도 함께 표시했습니다." />
       <div className={`${p.cols} ${p.cols4} ${p.ruled}`}>
         {researchTimeline.map((yearGroup) => (
           <div key={yearGroup.year} className={p.cell}>

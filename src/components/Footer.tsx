@@ -5,7 +5,7 @@ const SERVICE_LINKS = [
   { name: "AI 민원 에이전트", note: "민원 조례 판정", href: "https://minwon.jachiai.kr", host: "minwon.jachiai.kr" },
   { name: "웹툰연수원", note: "공무원 상시학습", href: "https://edu.jachinews.kr", host: "edu.jachinews.kr" },
   { name: "지방자치혁신뉴스", note: "지방자치 전문 매체", href: "https://www.jachinews.kr", host: "jachinews.kr" },
-  { name: "기사 아카이브", note: "주제·지역·법령으로 기사 찾기", href: "https://home.jachiai.kr/archive", host: "home.jachiai.kr/archive" },
+  { name: "기사 아카이브", note: "주제·지역·법령으로 기사 찾기", href: "/archive", host: "home.jachiai.kr/archive" },
   { name: "원성묵 개인 사이트", note: "원장", href: "https://mook.jachiai.kr", host: "mook.jachiai.kr" },
 ] as const;
 
@@ -17,6 +17,7 @@ export function Footer() {
           <p className={s.mark}>
             <b>지방자치</b>혁신연구원
           </p>
+          <p>지역의 답은 지역 안에 있다</p>
           <address className={s.address}>서울특별시 마포구 어울마당로 130, 3층 3358호</address>
           <p className={s.copy}>© 2026 지방자치혁신연구원</p>
         </div>
@@ -26,7 +27,7 @@ export function Footer() {
             {SERVICE_LINKS.map((link) => (
               <li key={link.href}>
                 <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  <b>{link.name}</b>
+                  <b>{link.name}<span aria-hidden="true"> ↗</span></b>
                   <span>{link.host}</span>
                   <span className="sr-only"> (새 창)</span>
                 </a>

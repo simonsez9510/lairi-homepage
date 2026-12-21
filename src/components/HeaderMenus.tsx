@@ -2,120 +2,87 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import { mainNav, services } from "@/data/home";
+import { useEffect, useRef, useState } from "react";
+import { instituteNav, mainNav } from "@/data/home";
 import s from "./Header.module.css";
 
-type NavLink = { href: string; label: string };
+export function HeaderMenus() {
+  const path = usePathname();
+  const [mobile, setMobile] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const subButton = useRef<HTMLButtonElement>(null);
 
-function SmartLink({ href, className, children, onClick }: { href: string; className?: string; children: React.ReactNode; onClick?: () => void }) {
-  if (href.startsWith("http")) {
-    return (
-      <a className={className} href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
-        {children}
-      </a>
-    );
+  function close() {
+    setMobile(false);
+    setExpanded(false);
   }
-  return (
-    <Link className={className} href={href} onClick={onClick}>
-      {children}
-    </Link>
-  );
-}
 
-function ExternalMark() {
-  return (
-    <>
-      <span aria-hidden="true"> ↗</span>
-      <span className="sr-only"> (새 창)</span>
-    </>
-  );
-}
-
-function useCloseOnOutsideAndEscape(open: boolean, setOpen: (v: boolean) => void, ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onFocusOut = (e: FocusEvent) => {
-      const next = e.relatedTarget as Node | null;
-      if (ref.current && (!next || !ref.current.contains(next))) setOpen(false);
-    };
-    const root = ref.current;
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    root?.addEventListener("focusout", onFocusOut);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-      root?.removeEventListener("focusout", onFocusOut);
-    };
-  }, [open, setOpen, ref]);
-}
+    close();
+    function outside(event: PointerEvent) {
+      if (!nav.current?.contains(event.target as Node)) close();
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [path]);
 
-export function ServicesMenu() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const menuId = useId();
-  const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
-  useCloseOnOutsideAndEscape(open, setOpen, ref);
+  function current(href: string) {
+    if (path === href) return "page";
+    if (href === "/education" && path.startsWith("/education/")) return "location";
+    if (href === "/about" && instituteNav.some((item) => path === item.href || path.startsWith(item.href + "/"))) return "location";
+    if (href === "/research" && path.startsWith("/research/")) return "location";
+  }
 
   return (
-    <div ref={ref} className={`${s.dd} ${open ? s.ddOpen : ""}`}>
-      <button type="button" className="focus-ring" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((v) => !v)}>
-        서비스
-        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
+    <nav
+      className={`wrap ${s.bar}`}
+      aria-label="주요 메뉴"
+      ref={nav}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (expanded) {
+          setExpanded(false);
+          subButton.current?.focus();
+        } else if (mobile) {
+          close();
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <Link href="/" className={s.home} aria-current={current("/")} aria-label="지방자치혁신연구원 홈" onClick={close}>
+        <span className={s.logo}><b>지방자치</b>혁신연구원</span>
+      </Link>
+      <button ref={menuButton} type="button" className={s.toggle} aria-controls="site-menu"
+        aria-expanded={mobile} onClick={() => { setExpanded(false); setMobile(!mobile); }}>
+        {mobile ? "닫기" : "메뉴"}
       </button>
-      <div id={menuId} className={s.ddMenu}>
-        {services.map((svc) => (
-          <SmartLink key={svc.key} className="focus-ring" href={svc.href} onClick={() => setOpen(false)}>
-            <b>
-              {svc.name}
-              {svc.href.startsWith("http") && <ExternalMark />}
-            </b>
-            <span>{svc.tagline}</span>
-          </SmartLink>
+      <div className={s.main} id="site-menu" data-open={mobile}>
+        {mainNav.map(({ href, label }) => (
+          <Link key={href} href={href} aria-current={current(href)} onClick={close}
+            onFocus={() => setExpanded(false)}>{label}</Link>
         ))}
-      </div>
-    </div>
-  );
-}
-
-export function MobileMenu() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const menuId = useId();
-  const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
-  useCloseOnOutsideAndEscape(open, setOpen, ref);
-  const close = () => setOpen(false);
-  const serviceLinks: NavLink[] = services.map((svc) => ({ href: svc.href, label: svc.name }));
-
-  return (
-    <div ref={ref} className={s.mobile}>
-      <button type="button" className={`focus-ring ${s.mobileToggle}`} aria-expanded={open} aria-controls={open ? menuId : undefined} onClick={() => setOpen((v) => !v)}>
-        메뉴
-      </button>
-      {open && (
-        <div id={menuId} className={s.mobileMenu}>
-          {[...mainNav, ...serviceLinks].map((item) => (
-            <SmartLink key={item.href} className="focus-ring" href={item.href} onClick={close}>
-              {item.label}
-              {item.href.startsWith("http") && <ExternalMark />}
-            </SmartLink>
-          ))}
-          <Link className={`focus-ring ${s.mobileCta}`} href="/contact" onClick={close}>
-            연구 자문 문의
-          </Link>
+        <div className={s.sub}>
+          <button ref={subButton} type="button" aria-label="연구원 하위 메뉴" aria-controls="institute-menu"
+            aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </button>
+          <div className={s.dropdown} id="institute-menu" hidden={!expanded}>
+            {instituteNav.slice(1).map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
+            ))}
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+      <Link className={`btn ${s.cta}`} href="/contact" aria-current={current("/contact")} onClick={close} onFocus={close}>
+        상담 신청
+      </Link>
+    </nav>
   );
 }

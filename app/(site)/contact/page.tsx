@@ -1,15 +1,26 @@
-import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Contact } from "@/components/Contact";
+import { ContactForm } from "@/components/ContactForm";
+import { SectionHeader } from "@/components/SectionHeader";
+import { courses } from "@/data/education";
+import { fieldIndex } from "@/data/home";
 
-export const metadata: Metadata = {
-  title: "연구 자문 문의 - 지방자치혁신연구원",
-  description: "지방자치혁신연구원 연구 용역, 정책 자문, AI 의정시스템 도입 문의 안내입니다.",
+export const metadata = {
+  title: "상담 신청 - 지방자치혁신연구원",
+  description: "연구용역·자문, 교육·강의, AI 도입에 관한 상담 항목과 전화·메일 안내입니다.",
 };
 
 export default function ContactPage() {
+  const options = courses.map(({ slug, title, programs, format }) => ({
+    slug, title, formats: programs?.map(({ name }) => name) ?? [format],
+  }));
   return (
-    <div className="page-stack">
+    <div className="wrap page-stack">
+      <SectionHeader title="상담 신청" copy="시안은 입력 내용을 보내거나 저장하지 않습니다. 실제 상담은 전화나 메일로 신청해 주세요." />
       <Contact />
+      <Suspense fallback={<p role="status">상담 항목을 준비하고 있습니다.</p>}>
+        <ContactForm courses={options} fields={fieldIndex.map(({ title }) => title)} />
+      </Suspense>
     </div>
   );
 }

@@ -49,7 +49,6 @@
 
 .services h2 {
   margin-block-end: var(--space-2);
-  font-family: var(--font-body);
   font-size: var(--text-small);
   font-weight: 600;
   color: var(--color-muted);
@@ -76,7 +75,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
-  min-height: 28px;
+  min-height: 44px;
 }
 
 .services a b {

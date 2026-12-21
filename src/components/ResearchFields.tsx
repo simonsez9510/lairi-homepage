@@ -5,7 +5,7 @@ import { SectionHeader } from "./SectionHeader";
 export function ResearchFields() {
   return (
     <section className="wrap" id="research" aria-labelledby="fields-title">
-      <SectionHeader id="fields-title" title="6개 분야를 정책 매트릭스로 압축합니다." copy="의뢰기관이 자신의 문제를 빠르게 찾을 수 있도록 연구 분야를 분류합니다." />
+      <SectionHeader id="fields-title" title="연구 분야" copy="주민 생활부터 문화 공간까지 여섯 분야의 연구 주제를 소개합니다." />
       <div className={`${p.cols} ${p.ruled}`}>
         {researchFields.map((field) => (
           <article key={field.label} className={p.cell}>
