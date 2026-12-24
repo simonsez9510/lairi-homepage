@@ -1,17 +1,16 @@
 import Link from "next/link";
 import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
-import { consulting, findCourse } from "@/data/education";
+import { consulting } from "@/data/education";
 import { fieldIndex } from "@/data/home";
 import p from "@/components/page.module.css";
 
 export const metadata = {
   title: "연구용역·자문 - 지방자치혁신연구원",
-  description: "연구 분야별 실적과 기관 맞춤 자문, FCIA APEX 정책 수용성 진단을 안내합니다.",
+  description: "연구 분야별 실적과 기관 AI 도입 자문, 정책 수용성 진단, 인터넷신문 창간 컨설팅을 안내합니다.",
 };
 
 export default function ServicesPage() {
-  const diagnosis = findCourse("fcia-apex")!;
   return (
     <div className="wrap page-stack">
       <SectionHeader title="연구용역·자문" copy="지방의회와 지자체가 맡긴 연구를 분야별로 살펴보고, 필요한 조사나 자문을 문의할 수 있습니다." />
@@ -37,22 +36,21 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
-      <section className={p.section}>
+      <section id="consulting" className={p.section}>
         <h2>기관 맞춤 자문</h2>
-        <div className={`${p.cols} ${p.cols2}`}>
-          {consulting.map(({ title, description }) => (
-            <article key={title} className={p.cell}><h3>{title}</h3><p>{description}</p></article>
+        <p>기관의 AI 도입, 정책 발표 전 진단, 인터넷신문 창간을 돕습니다.</p>
+        <div className={p.cols}>
+          {consulting.map(({ title, description, items, note, inquiry }) => (
+            <article key={title} className={p.cell}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ul className={p.list}>
+                {items.map(({ name, desc }) => <li key={name}><strong>{name}</strong><br />{desc}</li>)}
+              </ul>
+              <p>{note}</p>
+              <Link className="textlink" href={`/contact?type=${inquiry}`} aria-label={`${title} 상담 신청`}>상담 신청</Link>
+            </article>
           ))}
-        </div>
-      </section>
-      <section className={p.section}>
-        <h2>{diagnosis.title}</h2>
-        <div className={p.cell}>
-          <p>{diagnosis.method}</p>
-          <p>이해관계자 8개 집단과 메시지 4종을 조합해 예상 지지와 반발을 분석합니다.</p>
-          <div className={p.links}>
-            <Link className="textlink" href="/education/fcia-apex">정책 수용성 진단 과정</Link>
-          </div>
         </div>
       </section>
       <PageActions href="/contact?type=research" label="연구용역·자문 상담 신청" />
