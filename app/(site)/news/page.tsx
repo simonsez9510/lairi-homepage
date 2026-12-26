@@ -4,17 +4,24 @@ import { NewWindow } from "@/components/NewWindow";
 import { PageActions } from "@/components/PageActions";
 import { SectionHeader } from "@/components/SectionHeader";
 import { links } from "@/data/home";
+import { instituteNews } from "@/data/institute-news";
 import p from "@/components/page.module.css";
 
 export const metadata = {
   title: "뉴스·자료 - 지방자치혁신연구원",
-  description: "지방자치혁신뉴스 최신 기사와 기사 아카이브, 연구 결과를 살펴봅니다.",
+  description: "연구원 소식과 지방자치혁신뉴스 최신 기사, 기사 아카이브, 연구 결과를 살펴봅니다.",
 };
 
 export default function NewsPage() {
   return (
     <div className="wrap page-stack">
-      <SectionHeader title="뉴스·자료" copy="지방자치혁신뉴스의 최신 기사와 연구원이 공개한 자료입니다." />
+      <SectionHeader title="뉴스·자료" copy="연구원 소식, 지방자치혁신뉴스의 최신 기사, 연구원이 공개한 자료입니다." />
+      <section className={p.ruled}>
+        <div className={p.line}>
+          <h2>연구원 소식</h2>
+        </div>
+        <Newsroom items={instituteNews} />
+      </section>
       <section className={p.ruled}>
         <div className={p.line}>
           <h2>지방자치혁신뉴스 최신 기사</h2>
